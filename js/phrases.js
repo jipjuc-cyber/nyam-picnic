@@ -6,6 +6,7 @@ export const P = {
   minutes: (m) => `${m}분`,
   start: '소풍 시작',
   parentTip: '익숙해지면 5분씩 줄여보세요',
+  pickBuddy: '톱니를 3초 꾹 눌러 단짝을 골라주세요',   // 단짝이 없을 때만 (2026-12-24 승인)
 
   signHalf: '반쯤 왔어!',
   signFiveLeft: '곧 도착!',

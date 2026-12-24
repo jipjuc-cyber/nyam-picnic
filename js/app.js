@@ -184,6 +184,7 @@ function goHome() {
   const p = S.loadProfile();
   if (p.activeBuddy && G.needsCertificate(p, p.activeBuddy)) return showCert(p);
   renderChoices();
+  $('pick-buddy').hidden = Boolean(p.activeBuddy);
   show('ready');
 }
 
