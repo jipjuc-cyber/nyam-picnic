@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- 화면 틀 — 문구는 app.js가 phrases.js에서 채운다 (doctype 앞에 주석을 두면 호환 모드가 되므로 이 위치) -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff6ec">
+  <title></title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="ready" class="screen" hidden>
+      <h1 data-t="pickTime"></h1>
+      <div id="minutes" class="choices"></div>
+      <button id="start" class="big" data-t="start"></button>
+      <p class="tip" data-t="parentTip"></p>
+      <button id="gear" class="hold gear" type="button">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke-width="3" stroke-dasharray="3.53 3.54"/>
+          <circle cx="12" cy="12" r="6" stroke-width="3"/>
+        </svg>
+      </button>
+    </section>
+
+    <section id="parent" class="screen parent" hidden>
+      <div class="parent-head">
+        <h2 data-t="parentTitle"></h2>
+        <button id="p-close" class="plain" type="button" data-t="parentClose"></button>
+      </div>
+      <div id="p-notices"></div>
+      <div id="p-grad" class="card" hidden>
+        <p data-t="gradOffer"></p>
+        <div class="choices">
+          <button id="p-grad-next" class="plain on" type="button" data-t="gradNext"></button>
+          <button id="p-grad-ok" class="plain" type="button" data-t="gradOk"></button>
+        </div>
+      </div>
+      <fieldset id="p-settings">
+        <div class="card">
+          <h3><label for="p-nickname" data-t="nicknameLabel"></label></h3>
+          <input id="p-nickname" type="text" autocomplete="off">
+          <p class="tip" data-t="nicknameHint"></p>
+        </div>
+        <div class="card" id="p-buddy-card">
+          <h3 data-t="buddyLabel"></h3>
+          <div id="p-buddies" class="choices"></div>
+          <p id="p-buddy-fact"></p>
+          <p class="tip" id="p-buddy-note"></p>
+        </div>
+        <div class="card">
+          <h3 data-t="rhythmLabel"></h3>
+          <label class="slider"><span id="p-bpm-text"></span><input id="p-bpm" type="range" min="50" max="90" step="5"></label>
+          <label class="slider"><span id="p-beats-text"></span><input id="p-beats" type="range" min="5" max="15" step="1"></label>
+          <p data-t="freqLabel"></p>
+          <div id="p-freq" class="choices"></div>
+          <label class="check"><input id="p-voice" type="checkbox"><span data-t="voiceLabel"></span></label>
+        </div>
+        <div class="card">
+          <h3 data-t="minutesLabel"></h3>
+          <div id="p-minutes" class="choices"></div>
+          <p class="tip" data-t="minutesNote"></p>
+          <p class="tip" data-t="parentTip"></p>
+        </div>
+      </fieldset>
+      <div class="card">
+        <button id="p-sound" class="plain" type="button" data-t="soundTest"></button>
+        <p class="note" id="p-sound-note" role="status" hidden></p>
+      </div>
+      <div class="card">
+        <h3 data-t="backupLabel"></h3>
+        <p class="tip" data-t="backupHint"></p>
+        <div class="choices">
+          <button id="p-export" class="plain" type="button" data-t="exportButton"></button>
+          <button id="p-import" class="plain" type="button" data-t="importButton"></button>
+        </div>
+        <input id="p-file" type="file" accept=".json,application/json" hidden>
+        <p class="note" id="p-backup-note" role="status" hidden></p>
+      </div>
+      <div class="card">
+        <button id="p-reset" class="plain" type="button" data-t="resetButton"></button>
+        <p class="note" id="p-reset-note" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section id="ask" class="screen" hidden>
+      <div id="ask-lines" class="ask-lines"></div>
+      <div class="hold-row">
+        <button id="ask-cancel" class="plain on" type="button" data-t="cancel"></button>
+        <button id="ask-next" class="plain" type="button" data-t="next"></button>
+        <button id="ask-do" class="hold" type="button" hidden></button>
+      </div>
+    </section>
+
+    <section id="run" class="screen" hidden>
+      <div class="path">
+        <div class="road"></div>
+        <div class="sign" id="sign-half"><span data-t="signHalf"></span></div>
+        <div class="sign" id="sign-five"><span data-t="signFiveLeft"></span></div>
+        <div class="goal"></div>
+        <div class="walker" id="walker"></div>
+      </div>
+      <p class="remain" id="remain"></p>
+      <p class="bubble" id="bubble" aria-live="polite"></p>
+      <div class="dots" id="dots"></div>
+      <button id="nyam" class="nyam" data-t="nyam"></button>
+      <p class="paused-note" id="paused-note" data-t="pausedNote" hidden></p>
+      <div class="hold-row">
+        <button class="hold" id="pause"></button>
+        <button class="hold" id="finish" data-t="finish"></button>
+      </div>
+      <p class="hint" data-t="holdHint"></p>
+    </section>
+
+    <section id="end" class="screen" hidden>
+      <div class="walker resting" id="end-walker"></div>
+      <p class="bubble" id="buddy-line"></p>
+      <h2 data-t="endGreeting"></h2>
+      <p class="slow" data-t="endSlow"></p>
+      <button id="home" class="big" data-t="home"></button>
+    </section>
+
+    <section id="cert" class="screen" hidden>
+      <div class="cert">
+        <h2 data-t="certTitle"></h2>
+        <div class="cert-buddy" id="cert-buddy"></div>
+        <p id="cert-to"></p>
+        <p data-t="certBody"></p>
+        <p class="cert-line" data-t="certLine"></p>
+        <p id="cert-from"></p>
+        <p class="cert-fact" id="cert-fact"></p>
+        <p class="cert-date" id="cert-date"></p>
+      </div>
+      <button id="cert-home" class="big" data-t="home"></button>
+    </section>
+  </main>
+</body>
+</html>
