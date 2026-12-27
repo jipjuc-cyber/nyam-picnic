@@ -3,8 +3,8 @@
 import { MAX_MEALS } from './growth.js';
 
 const PREFIX = 'nyam.';
-export const SCHEMA_VERSION = 2;           // 2: buddies[id].outfit, starSound 추가 (2026-12-27 승인)
-export const READABLE_VERSIONS = [1, 2];   // 1은 이 항목들이 없을 뿐이라 그대로 읽힌다
+export const SCHEMA_VERSION = 3;              // 2: buddies[id].outfit, starSound / 3: kid 추가 (2026-12-27 승인)
+export const READABLE_VERSIONS = [1, 2, 3];   // 1과 2는 이 항목들이 없을 뿐이라 그대로 읽힌다
 const DEFAULT_MINUTES = 40;
 
 let injected = null;
@@ -74,7 +74,7 @@ export function defaultProfile() {
   return {
     id: 'p1', nickname: '',
     rhythm: { bpm: 60, beats: 10, frequency: 'always' },
-    voiceCount: false, starSound: true, activeBuddy: null, buddies: {},
+    voiceCount: false, starSound: true, kid: null, activeBuddy: null, buddies: {},
     mealsToday: { date: '', count: 0 }, graduationOffered: false,
   };
 }
@@ -128,6 +128,7 @@ export function loadProfile() {
   p.rhythm = repairRhythm(saved.rhythm);
   if (typeof saved.voiceCount === 'boolean') p.voiceCount = saved.voiceCount;
   if (typeof saved.starSound === 'boolean') p.starSound = saved.starSound;
+  if (isId(saved.kid)) p.kid = saved.kid;
   if (typeof saved.activeBuddy === 'string') p.activeBuddy = saved.activeBuddy;
   if (isObject(saved.buddies)) p.buddies = dropBadOutfits(saved.buddies);
   if (isMealsToday(saved.mealsToday)) p.mealsToday = saved.mealsToday;

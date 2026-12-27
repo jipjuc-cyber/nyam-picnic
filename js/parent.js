@@ -8,6 +8,7 @@ import * as B from './backup.js';
 import { dayKey, shouldOfferGraduation, stageOf } from './growth.js';
 import { getFriend, readyFriends } from './friends/index.js';
 import { renderFriend } from './draw/stage.js';
+import { KIDS, renderKid } from './draw/kids.js';
 import { factLine } from './speech.js';
 
 const TEST_TOKS = [0, 0.6, 1.2];   // 소리 테스트 "똑" 3번 (초)
@@ -63,6 +64,7 @@ function render() {
   if (document.activeElement !== $('p-nickname')) $('p-nickname').value = p.nickname;
   $('p-voice').checked = p.voiceCount;
   $('p-star').checked = p.starSound;
+  renderKids(p);
   renderBuddies(p);
   renderRhythm(p.rhythm);
   renderChoiceRow($('p-minutes'), deps.minuteChoices.map((m) => [m, P.minutes(m)]), S.loadMinutes(),
@@ -80,6 +82,11 @@ function renderNotices(locked) {
     el.textContent = text;
     return el;
   }));
+}
+
+function renderKids(p) {
+  renderChoiceRow($('p-kids'), [...KIDS.map((id) => [id, P.kidNames[id]]), [null, P.kidNone]], p.kid, (kid) => save({ kid }));
+  KIDS.forEach((id, i) => $('p-kids').children[i].insertAdjacentHTML('afterbegin', renderKid(id, 'stand')));
 }
 
 function renderBuddies(p) {

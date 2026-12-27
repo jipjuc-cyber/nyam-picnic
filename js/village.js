@@ -46,7 +46,7 @@ function renderDress() {
   const { outfit } = p.buddies[current];
   $('d-friend').innerHTML = portrait(p, current);
   $('d-items').replaceChildren(...ITEMS.map((it) => {
-    const b = picButton(renderItem(it, getFriend(current)), P.outfitItems[it.id], () => wear(it));
+    const b = picButton(renderItem(it), P.outfitItems[it.id], () => wear(it));
     const on = outfit?.[it.slot] === it.id;
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));

@@ -64,6 +64,10 @@
           <input id="p-nickname" type="text" autocomplete="off">
           <p class="tip" data-t="nicknameHint"></p>
         </div>
+        <div class="card">
+          <h3 data-t="kidLabel"></h3>
+          <div id="p-kids" class="choices"></div>
+        </div>
         <div class="card" id="p-buddy-card">
           <h3 data-t="buddyLabel"></h3>
           <div id="p-buddies" class="choices"></div>
@@ -116,11 +120,12 @@
     </section>
 
     <section id="run" class="screen" hidden>
-      <div class="path">
+      <div class="path" id="path">
         <div class="road"></div>
         <div class="sign" id="sign-half"><span data-t="signHalf"></span></div>
         <div class="sign" id="sign-five"><span data-t="signFiveLeft"></span></div>
         <div class="goal"></div>
+        <div class="kid" id="kid"></div>
         <div class="walker" id="walker"></div>
       </div>
       <p class="remain" id="remain"></p>
@@ -138,7 +143,10 @@
     </section>
 
     <section id="end" class="screen" hidden>
-      <div class="walker resting" id="end-walker"></div>
+      <div class="pair">
+        <div class="end-kid" id="end-kid"></div>
+        <div class="walker resting" id="end-walker"></div>
+      </div>
       <p class="bubble" id="buddy-line"></p>
       <h2 data-t="endGreeting"></h2>
       <p class="slow" data-t="endSlow"></p>

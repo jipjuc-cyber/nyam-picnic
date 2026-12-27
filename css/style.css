@@ -161,7 +161,12 @@ button {
   background: none;
   box-shadow: none;
 }
+/* 함께 걷는 아이: 단짝 바로 뒤. 크기는 늘 같다 */
+.kid { --p: 0; position: absolute; bottom: 36px; left: calc(clamp(122px, calc(6% + var(--p) * 88%), calc(100% - 48px)) - 74px); transform: translateX(-50%); }
+.with-kid .walker.art { left: clamp(122px, calc(6% + var(--p) * 88%), calc(100% - 48px)); }
+.kid-art { display: block; height: 142px; pointer-events: none; }
 .walker svg { display: block; height: 100%; }
+svg image { pointer-events: none; }   /* 오래 눌러도 그림 저장 메뉴가 뜨지 않게 */
 
 .walker.resting { position: relative; left: auto; bottom: auto; transform: none; width: 120px; height: 120px; }
 
@@ -199,22 +204,15 @@ button {
 @keyframes hop-squash { 50% { transform: translateX(-50%) scale(1.1, 0.88); } }
 @keyframes hop-stretch { 50% { transform: translateX(-50%) scale(0.95, 1.13); } }
 
-/* 소풍 시작과 끝에만 인사 (2.4초, 반복 없음): 고개 끄덕, 손 흔들기, 꼬리 살랑, 눈 깜빡 */
-.walker.hello :is(.g-head, .g-arm, .g-tail, .g-wings, .g-eyes) { transform-box: fill-box; animation: 2.4s ease-in-out 1; }
-.walker.hello.sparkle :is(.g-head, .g-arm, .g-tail, .g-wings, .g-eyes) { animation-delay: 1.6s; }
-.walker.hello .g-head { transform-origin: 50% 85%; animation-name: hi-head; }
-.walker.hello .g-arm { transform-origin: 30% 12%; animation-name: hi-arm; }
-.walker.hello .g-tail { transform-origin: 50% 90%; animation-name: hi-tail; }
-.walker.hello .g-wings { transform-origin: 50% 50%; animation-name: hi-wings; }
-.walker.hello .g-eyes { transform-origin: 50% 50%; animation-name: hi-eyes; }
-@keyframes hi-head { 25%, 65% { transform: rotate(-5deg); } 45%, 85% { transform: rotate(4deg); } }
-@keyframes hi-arm {
-  20%, 50%, 80% { transform: rotate(-100deg); }
-  35%, 65% { transform: rotate(-70deg); }
+/* 소풍 시작과 끝에만 인사 (2.4초, 반복 없음): 폴짝 뛰고 갸웃갸웃 */
+.walker.hello .g-body { transform-origin: 100px 226px; animation: hi-body 2.4s ease-in-out 1; }
+.walker.hello.sparkle .g-body { animation-delay: 1.6s; }
+@keyframes hi-body {
+  12%, 36% { transform: translateY(-14px); }
+  24%, 48% { transform: scale(1.04, 0.95); }
+  64% { transform: rotate(-5deg); }
+  82% { transform: rotate(5deg); }
 }
-@keyframes hi-tail { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(7deg); } }
-@keyframes hi-wings { 20%, 50%, 80% { transform: scaleX(0.8); } 35%, 65% { transform: none; } }
-@keyframes hi-eyes { 46%, 54% { transform: none; } 50% { transform: scaleY(0.1); } }
 
 /* 꼭꼭 리듬 */
 .bubble { margin: 0; min-height: 1.5em; font-size: 24px; }
@@ -345,10 +343,15 @@ input[type="checkbox"] { width: 28px; height: 28px; flex: none; }
   25%, 50% { opacity: 1; transform: rotate(var(--a)) translateY(-130px); }
   100% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(0.4); }
 }
-.cert-buddy svg { display: block; height: 170px; margin: 8px auto 0; }
+.pair { display: flex; align-items: flex-end; justify-content: center; }
+.end-kid .kid-art { height: 244px; margin-right: -28px; }
+.cert-buddy { display: flex; align-items: flex-end; justify-content: center; margin-top: 8px; }
+.cert-buddy svg { display: block; height: 170px; }
+.cert-buddy .kid-art { height: 184px; margin-right: -24px; }
 .cert-buddy:empty { display: none; }
-#p-buddies .choice { display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 24px; }
-#p-buddies svg { display: block; height: 110px; }
+#p-buddies .choice, #p-kids .choice { display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 24px; }
+#p-buddies svg, #p-kids .kid-art { display: block; height: 110px; }
+#p-kids .choice { justify-content: center; }
 
 /* 소풍 마을: 자란 친구들이 풀밭에 모여 있다 */
 .village {
@@ -397,7 +400,7 @@ input[type="checkbox"] { width: 28px; height: 28px; flex: none; }
 /* 기기에서 "동작 줄이기"를 켰으면 움직임 없이 빛만 */
 @media (prefers-reduced-motion: reduce) {
   .walker.hop[data-motion], .walker.art.sparkle > svg { animation: none; }
-  .walker.hello :is(.g-head, .g-arm, .g-tail, .g-wings, .g-eyes) { animation: none; }
+  .walker.hello .g-body { animation: none; }
   .walker.art .was { display: none; }
   .stars .new svg, .gather span { animation: none; }
   .walker.resting.art { transition: none; }

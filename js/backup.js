@@ -16,6 +16,7 @@ const PROFILE_CHECKS = {
   rhythm: (v) => S.isObject(v) && Object.entries(S.RHYTHM_CHECKS).every(([k, ok]) => ok(v[k])),
   voiceCount: isBool,
   starSound: (v) => v === undefined || isBool(v),   // 예전 백업에는 없다
+  kid: (v) => v === undefined || v === null || S.isId(v),   // 예전 백업에는 없다
   activeBuddy: (v) => v === null || S.isId(v),
   buddies: (v) => S.isBuddies(v) && Object.values(v).every((b) => b.outfit === undefined || S.isOutfit(b.outfit)),
   mealsToday: S.isMealsToday,

@@ -13,16 +13,16 @@ const bell = '<path d="M66 128 C80 141 120 141 134 128 L135 136 C120 149 80 149 
 const lei = [[68, 134, '#fbb4d3'], [79, 144, '#ffe39a'], [92, 150, '#cdb4f2'], [108, 150, '#fbb4d3'], [121, 144, '#a9e3d3'], [132, 134, '#cdb4f2']]
   .map(([x, y, c]) => D.flower(x, y, 1.05, c, c === '#ffe39a' ? '#f3a95f' : '#ffd873')).join('');
 
-// 안경은 종마다 다른 눈 자리에 맞춘다. 알이 비어 있어 눈을 가리지 않는다
-const glasses = ({ svg: { eyes: [[x1, y1], [x2, y2]] } }) => `<g fill="none" stroke="#6593cf" stroke-width="3.4" stroke-linecap="round"><circle cx="${x1}" cy="${y1}" r="15.5"/><circle cx="${x2}" cy="${y2}" r="15.5"/><path d="M${x1 + 15} ${y1 - 2} Q100 ${y1 - 9} ${x2 - 15} ${y2 - 2} M${x1 - 15} ${y1 - 3} l-9 -4 M${x2 + 15} ${y2 - 3} l9 -4"/></g>`;
+// 알이 비어 있어 눈을 가리지 않는다. 동물마다 다른 눈 사이는 stage.js가 가로로 맞춘다
+const glasses = '<g fill="none" stroke="#6593cf" stroke-width="3.4" stroke-linecap="round"><circle cx="76" cy="95" r="15.5"/><circle cx="124" cy="95" r="15.5"/><path d="M91 93 Q100 86 109 93 M60 92 l-9 -4 M140 92 l9 -4"/></g>';
 // 손에 드는 것: 인사할 때 흔들지 않는 쪽 손(화면 왼쪽, 65·178 근처)
 const balloon = '<path d="M65 176 C52 160 26 150 22 122" fill="none" stroke="#b79be6" stroke-width="2"/><path d="M22 124 l-5 6 h10Z" fill="#f08fb9"/><ellipse cx="22" cy="100" rx="20" ry="24" fill="url(#pink)"/><ellipse cx="15" cy="90" rx="5" ry="7" fill="#fffaf5" opacity=".75"/>';
 const wand = `<path d="M68 184 L36 142" stroke="#b79be6" stroke-width="5.5" stroke-linecap="round"/>${D.star(32, 136, 2.3, '#f8c65c')}`;
 const basket = '<path d="M36 186 C36 158 78 158 78 186" fill="none" stroke="#c98a4d" stroke-width="5"/><path d="M30 184 H84 L78 212 Q57 217 36 212Z" fill="#e3aa55"/><path d="M33 194 H81 M35 204 H79" stroke="#c98a4d" stroke-width="2.4"/><path d="M34 182 Q57 172 80 182 L76 192 Q66 186 57 192 Q48 186 38 192Z" fill="#fde3ee"/>';
 
 export const SLOTS = ['hat', 'neck', 'extra'];
-const item = (id, slot, place, box, draw) => ({ id, slot, place, box, draw: typeof draw === 'function' ? draw : () => draw });
-// place: 그림의 어디에 붙는지(head·neck·hand), box: 고르는 버튼에서 보일 범위
+const item = (id, slot, place, box, art) => ({ id, slot, place, box, art });
+// place: 그림의 어디에 붙는지(head·eyes·neck·hand), box: 고르는 버튼에서 보일 범위
 export const ITEMS = [
   item('ribbon', 'hat', 'head', '50 20 100 60', ribbon),
   item('straw', 'hat', 'head', '40 20 120 60', straw),
@@ -32,18 +32,14 @@ export const ITEMS = [
   item('bowtie', 'neck', 'neck', '60 118 80 56', bowtie),
   item('bell', 'neck', 'neck', '58 118 84 50', bell),
   item('lei', 'neck', 'neck', '55 118 90 50', lei),
-  item('glasses', 'extra', 'head', '45 62 110 66', glasses),
+  item('glasses', 'extra', 'eyes', '45 62 110 66', glasses),
   item('balloon', 'extra', 'hand', '-10 70 90 115', balloon),
   item('wand', 'extra', 'hand', '5 110 75 85', wand),
   item('basket', 'extra', 'hand', '22 154 70 66', basket),
 ];
 
-// 저장된 옷 { hat, neck, extra } → 자리별 그림. 모르는 물건은 조용히 뺀다
-export function dressOf(friend, outfit) {
-  const out = { head: '', neck: '', hand: '' };
-  for (const it of ITEMS) if (outfit?.[it.slot] === it.id) out[it.place] += it.draw(friend);
-  return out;
-}
+// 저장된 옷 { hat, neck, extra } → 입을 물건들. 모르는 물건은 조용히 뺀다
+export const wornItems = (outfit) => ITEMS.filter((it) => outfit?.[it.slot] === it.id);
 
 // 같은 것을 다시 누르면 벗는다
 export function toggleItem(outfit, it) {

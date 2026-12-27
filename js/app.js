@@ -14,7 +14,8 @@ import * as G from './growth.js';
 import * as F from './finish.js';
 import { hasVillage, initVillage } from './village.js';
 import { initParent, renderChoiceRow } from './parent.js';
-import { renderFriend } from './draw/stage.js';
+import { pictureOf, renderFriend } from './draw/stage.js';
+import { kidPicture, renderKid } from './draw/kids.js';
 import { getFriend } from './friends/index.js';
 
 const HOLD_MS = 3000;
@@ -93,6 +94,7 @@ function enterRun() {
   const profile = S.loadProfile();
   buddyStage = stageOfBuddy(profile, session.buddyId);
   paintBuddy($('walker'), session.buddyId, mealsOf(profile, session.buddyId), outfitOf(profile, session.buddyId));
+  paintKid(profile.kid);
   cfg = rhythmSettings();
   plan = makePlan(session.durationMs, R.rhythmLengthMs(cfg.bpm, cfg.beats) + GULP_MS);
   clearSpoon();
@@ -108,7 +110,7 @@ function renderRun() {
   if (T.isFinished(session, t)) return showEnd();
   const p = T.progress(session, t);
   const left = T.remainingMs(session, t);
-  $('walker').style.setProperty('--p', p);
+  for (const id of ['walker', 'kid']) $(id).style.setProperty('--p', p);
   $('remain').textContent = P.remaining(Math.ceil(left / 60000));
   $('sign-half').classList.toggle('on', p >= 0.5);
   $('sign-five').classList.toggle('on', left <= T.FIVE_MIN_MS);
@@ -166,6 +168,7 @@ function showEnd() {
 function renderEnd(r) {
   $('buddy-line').textContent = r?.buddyId ? buddyLine(r) : '';
   const w = $('end-walker');
+  $('end-kid').innerHTML = renderKid(r?.profile?.kid, 'wave');
   const after = mealsOf(r?.profile, r?.buddyId);
   const before = after - (r?.counted ? 1 : 0);
   w.classList.remove('sparkle');
@@ -207,6 +210,25 @@ function paintBuddy(el, id, meals, outfit) {
   el.classList.remove('hello');
   el.style.setProperty('--size', G.sizeOf(meals));
   el.dataset.motion = getFriend(id)?.motion ?? 'bounce';
+  if (art) fetchAhead(id, G.stageOf(meals + 1));
+}
+
+// 소풍길의 아이. 손 흔드는 모습은 끝 화면에서 쓰니 미리 받아 둔다
+let aheadKid = null;
+function paintKid(id) {
+  const art = renderKid(id, 'walk');
+  $('kid').innerHTML = art;
+  $('path').classList.toggle('with-kid', Boolean(art));
+  if (!art) return;
+  aheadKid = new Image();
+  aheadKid.src = kidPicture(id, 'wave');
+}
+
+// 식사가 끝나 단계가 오를 때 새 모습이 늦게 뜨지 않게 미리 받아 둔다
+let ahead = null;
+function fetchAhead(id, stage) {
+  ahead = new Image();
+  ahead.src = pictureOf(id, stage);
 }
 
 // 단계가 오르면 새 말투 첫 대사, 아니면 최근 3개를 뺀 공용 대사
@@ -240,7 +262,7 @@ function showCert(p) {
   const d = new Date(now());
   $('cert-to').hidden = !p.nickname;
   $('cert-to').textContent = P.certTo(p.nickname);
-  $('cert-buddy').innerHTML = renderFriend(getFriend(p.activeBuddy), 'adult', outfitOf(p, p.activeBuddy));
+  $('cert-buddy').innerHTML = renderKid(p.kid, 'stand') + renderFriend(getFriend(p.activeBuddy), 'adult', outfitOf(p, p.activeBuddy));
   $('cert-from').textContent = P.certFrom(buddyName(p.activeBuddy));
   $('cert-fact').textContent = factLine(getFriend(p.activeBuddy));
   $('cert-date').textContent = P.certDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
