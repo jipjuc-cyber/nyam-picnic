@@ -24,7 +24,7 @@ export const FRIENDS = [
   { id: 'rooster', ready: true, data: rooster },
   { id: 'tiger', ready: true, data: tiger },
   { id: 'butterfly', ready: true, data: butterfly },
-  { id: 'unicorn', ready: false, data: unicorn },   // 그림 승인 대기 (2026-12-27)
+  { id: 'unicorn', ready: true, data: unicorn },
 ];
 
 // 선택 화면에 나올 종 id

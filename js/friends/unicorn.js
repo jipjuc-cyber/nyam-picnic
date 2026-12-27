@@ -21,7 +21,7 @@ const outfit = `${D.tee('#fffaf5')}${D.skirt('url(#mint)')}<path d="M57 201 Q100
 
 export const unicorn = {
   id: 'unicorn', group: 'dream', nickname: '반짝이', realName: '유니콘',
-  fact: '이야기 속에 사는 상상의 동물이에요', factReviewed: false,
+  fact: '이야기 속에 사는 상상의 동물이에요', factReviewed: true,
   catchphrase: '반짝 히힝!', motion: 'jump',
   sound: [[784, 784, 0, 0.12], [988, 988, 0.13, 0.12], [1175, 1175, 0.26, 0.12], [1568, 1568, 0.39, 0.4]],
   colors: {
@@ -32,7 +32,7 @@ export const unicorn = {
   svg: {
     head: `${ear}${D.mirror(ear)}${D.shape(D.HEAD_PATH, 'milk')}`,
     eyes: [[79, 95], [121, 95]],
-    face: `${D.blush(110)}<ellipse cx="100" cy="115" rx="23" ry="14" fill="#fff1f6"/><ellipse cx="92" cy="110" rx="2.2" ry="2.8" fill="#d9a5bd"/><ellipse cx="108" cy="110" rx="2.2" ry="2.8" fill="#d9a5bd"/>${D.mouth(117, '#8a6480')}`,
+    face: `${D.blush(110)}<ellipse cx="100" cy="107" rx="4.2" ry="2.8" fill="#f2a3c0"/><path d="M92 113 Q100 121 108 113" fill="none" stroke="#8a6480" stroke-width="2.4" stroke-linecap="round"/>`,
     body: `${D.shape(D.BODY_PATH, 'milk')}${D.belly('#ffffff')}${D.star(100, 186, 1, '#ffe39a')}`,
     limbs: { legs: hoof, arm: D.arm('milk', '#cbb6da', '#cdb4f2') },
     tail: [{ x: 134, y: 200, d: tail }],
