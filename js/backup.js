@@ -15,8 +15,9 @@ const PROFILE_CHECKS = {
   nickname: (v) => typeof v === 'string' && [...v].length <= S.NICKNAME_MAX,
   rhythm: (v) => S.isObject(v) && Object.entries(S.RHYTHM_CHECKS).every(([k, ok]) => ok(v[k])),
   voiceCount: isBool,
+  starSound: (v) => v === undefined || isBool(v),   // 예전 백업에는 없다
   activeBuddy: (v) => v === null || S.isId(v),
-  buddies: S.isBuddies,
+  buddies: (v) => S.isBuddies(v) && Object.values(v).every((b) => b.outfit === undefined || S.isOutfit(b.outfit)),
   mealsToday: S.isMealsToday,
   graduationOffered: isBool,
 };
@@ -32,7 +33,7 @@ function cleanProfile(p) {
   out.rhythm = pick(p.rhythm, Object.keys(S.RHYTHM_CHECKS));
   out.mealsToday = pick(p.mealsToday, ['date', 'count']);
   out.buddies = Object.fromEntries(
-    Object.entries(p.buddies).map(([id, b]) => [id, pick(b, ['meals', 'certificateSeen'])]),
+    Object.entries(p.buddies).map(([id, b]) => [id, pick(b, ['meals', 'certificateSeen', 'outfit'])]),
   );
   return out;
 }
@@ -43,9 +44,9 @@ export function parseBackup(text, { allowTest = false } = {}) {
   let d;
   try { d = JSON.parse(text.replace(/^\uFEFF/, '')); } catch { return damaged; }
   if (!S.isObject(d) || typeof d.schemaVersion !== 'number') return damaged;
-  if (d.schemaVersion !== S.SCHEMA_VERSION) return { ok: false, reason: 'version' };
+  if (!S.READABLE_VERSIONS.includes(d.schemaVersion)) return { ok: false, reason: 'version' };
   if (!S.isValidMinutes(d.lastMinutes) || !Array.isArray(d.profiles) || d.profiles.length !== 1) return damaged;
   const [p] = d.profiles;
   if (!isProfile(p) || (!allowTest && hasTestBuddy(p))) return damaged;
-  return { ok: true, data: { schemaVersion: d.schemaVersion, lastMinutes: d.lastMinutes, profiles: [cleanProfile(p)] } };
+  return { ok: true, data: { schemaVersion: S.SCHEMA_VERSION, lastMinutes: d.lastMinutes, profiles: [cleanProfile(p)] } };
 }

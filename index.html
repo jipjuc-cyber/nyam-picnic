@@ -19,6 +19,7 @@
       <h1 data-t="pickTime"></h1>
       <div id="minutes" class="choices"></div>
       <button id="start" class="big" data-t="start"></button>
+      <button id="to-village" class="plain" type="button" data-t="village" hidden></button>
       <p class="tip" data-t="parentTip"></p>
       <button id="gear" class="hold gear" type="button">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" aria-hidden="true">
@@ -27,6 +28,21 @@
         </svg>
       </button>
       <p class="hint" id="pick-buddy" data-t="pickBuddy" hidden></p>
+    </section>
+
+    <section id="village" class="screen" hidden>
+      <h2 data-t="village"></h2>
+      <div id="v-friends" class="village"></div>
+      <button id="v-home" class="big" type="button" data-t="home"></button>
+    </section>
+
+    <section id="dress" class="screen" hidden>
+      <h2 data-t="dressTitle"></h2>
+      <div class="dress">
+        <div id="d-friend" class="dress-friend"></div>
+        <div id="d-items" class="dress-items"></div>
+      </div>
+      <button id="d-done" class="big" type="button" data-t="dressDone"></button>
     </section>
 
     <section id="parent" class="screen parent" hidden>
@@ -61,6 +77,7 @@
           <p data-t="freqLabel"></p>
           <div id="p-freq" class="choices"></div>
           <label class="check"><input id="p-voice" type="checkbox"><span data-t="voiceLabel"></span></label>
+          <label class="check"><input id="p-star" type="checkbox"><span data-t="starSoundLabel"></span></label>
         </div>
         <div class="card">
           <h3 data-t="minutesLabel"></h3>
@@ -107,11 +124,13 @@
         <div class="walker" id="walker"></div>
       </div>
       <p class="remain" id="remain"></p>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="cue" id="cue"></div>
       <p class="bubble" id="bubble" aria-live="polite"></p>
       <div class="dots" id="dots"></div>
-      <button id="nyam" class="nyam" data-t="nyam"></button>
       <p class="paused-note" id="paused-note" data-t="pausedNote" hidden></p>
       <div class="hold-row">
+        <button class="hold" id="slow" data-t="slow"></button>
         <button class="hold" id="pause"></button>
         <button class="hold" id="finish" data-t="finish"></button>
       </div>

@@ -14,11 +14,16 @@ export const P = {
   pause: '잠깐 쉬기',
   resume: '다시 걷기',
   finish: '소풍 마치기',
+  slow: '조금 천천히',
+  slowNote: '천천히 가도 괜찮아',
   pausedNote: '잠깐 쉬어 가자',
   holdHint: '어른이 3초 꾹 눌러요',
 
-  nyam: '냠!',
-  chewing: '꼭꼭 씹는 중…',
+  // 자동으로 흘러가는 한 숟가락 (2026-12-27 승인)
+  scoop: '한 숟가락 떠볼까?',
+  chew: '같이 꼭꼭!',
+  side: '반찬도 골라볼까?',
+  twinkle: '반짝!',
   gulp: '꿀꺽!',
   voiceKkok: '꼭',
   rhythmFriend: '리듬 친구!',
@@ -112,6 +117,16 @@ export const P = {
   endSlow: '천천히 마무리해도 괜찮아',
   home: '처음으로',
 
+  // 소풍 마을·옷 입히기 (2026-12-27 승인, 물건 이름은 확인 대기)
+  village: '소풍 마을',
+  dressTitle: '옷 입혀보기',
+  dressDone: '이대로 좋아',
+  outfitItems: {
+    ribbon: '리본', straw: '밀짚모자', crown: '왕관', beret: '베레모',
+    scarf: '목도리', bowtie: '나비넥타이', bell: '방울', lei: '꽃목걸이',
+    glasses: '안경', balloon: '풍선', wand: '별 지팡이', basket: '소풍 바구니',
+  },
+
   // ── 부모 설정 (2026-12-24 승인본) ──
   parentOpen: '부모 설정 열기',
   parentTitle: '부모 설정',
@@ -130,6 +145,7 @@ export const P = {
   freqSometimes: '가끔 (3번에 1번쯤)',
   freqOff: '끄기',
   voiceLabel: '"꼭" 하고 소리 내어 세어주기 (둘째 모드)',
+  starSoundLabel: '별이 켜질 때 "띵" 소리 내기',
   minutesLabel: '기본 시간',
   minutesNote: '시작 화면에서 고른 시간과 같아요',
 

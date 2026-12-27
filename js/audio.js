@@ -72,6 +72,16 @@ export function playEnd() {
   } catch { /* 무시 */ }
 }
 
+// 별이 켜질 때 "띵": 작고 맑은 두 음
+export function playStar() {
+  try {
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.03;
+    tone(1047, now, 0.5, MAX_GAIN * 0.5);
+    tone(1568, now + 0.09, 0.7, MAX_GAIN * 0.4);
+  } catch { /* 소리 실패는 무시 */ }
+}
+
 // 동물마다 다른 등장 음. notes: [시작 높이, 끝 높이, 시작(초), 길이(초)] (friends 데이터의 sound)
 let melody = [];
 export function playMelody(notes, delaySec = 0) {

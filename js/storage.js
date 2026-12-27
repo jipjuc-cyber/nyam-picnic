@@ -3,7 +3,8 @@
 import { MAX_MEALS } from './growth.js';
 
 const PREFIX = 'nyam.';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;           // 2: buddies[id].outfit, starSound 추가 (2026-12-27 승인)
+export const READABLE_VERSIONS = [1, 2];   // 1은 이 항목들이 없을 뿐이라 그대로 읽힌다
 const DEFAULT_MINUTES = 40;
 
 let injected = null;
@@ -41,10 +42,11 @@ function remove(key) {
 export const hasWriteFailed = () => writeFailed;
 
 export function ensureSchema() {
-  if (read('schemaVersion', null) == null) write('schemaVersion', SCHEMA_VERSION);
+  const v = read('schemaVersion', null);
+  if (v == null || v < SCHEMA_VERSION) write('schemaVersion', SCHEMA_VERSION);
 }
 
-export const isValidMinutes = (m) => Number.isInteger(m) && m >= 30 && m <= 60 && m % 5 === 0;
+export const isValidMinutes = (m) => Number.isInteger(m) && m >= 20 && m <= 60 && m % 5 === 0;
 
 export function loadMinutes() {
   const m = read('lastMinutes', DEFAULT_MINUTES);
@@ -59,7 +61,10 @@ export function loadSession() {
   const s = read(devKey('session'), null);
   const ok = s && isNum(s.startedAt) && isNum(s.durationMs) && s.durationMs > 0
     && isNum(s.pausedTotalMs) && (s.pausedAt === null || isNum(s.pausedAt));
-  return ok ? s : null;
+  if (!ok) return null;
+  if (isNum(s.holdAt) && isNum(s.holdUntil) && s.holdUntil >= s.holdAt) return s;
+  const { holdAt, holdUntil, ...rest } = s;   // 천천히 기록이 없거나 깨졌으면 그것만 뺀다
+  return rest;
 }
 
 export const saveSession = (s) => write(devKey('session'), s);
@@ -69,7 +74,7 @@ export function defaultProfile() {
   return {
     id: 'p1', nickname: '',
     rhythm: { bpm: 60, beats: 10, frequency: 'always' },
-    voiceCount: false, activeBuddy: null, buddies: {},
+    voiceCount: false, starSound: true, activeBuddy: null, buddies: {},
     mealsToday: { date: '', count: 0 }, graduationOffered: false,
   };
 }
@@ -95,6 +100,17 @@ const isBuddy = (b) => isObject(b) && inRange(b.meals, 0, MAX_MEALS)
   && (b.certificateSeen === undefined || typeof b.certificateSeen === 'boolean');
 export const isBuddies = (v) => isObject(v) && Object.entries(v).every(([id, b]) => isId(id) && isBuddy(b));
 
+// 옷: { 자리: 물건 id }. 어떤 물건이 있는지는 draw/outfits.js가 안다 (모르는 물건은 그리지 않을 뿐)
+const OUTFIT_SLOTS = ['hat', 'neck', 'extra'];
+export const isOutfit = (v) => isObject(v) && Object.entries(v).every(([k, id]) => OUTFIT_SLOTS.includes(k) && isId(id));
+
+// 옷 기록만 깨졌으면 옷만 벗긴다. 자란 횟수는 그대로
+const dropBadOutfits = (buddies) => Object.fromEntries(Object.entries(buddies).map(([id, b]) => {
+  if (!isObject(b) || b.outfit === undefined || isOutfit(b.outfit)) return [id, b];
+  const { outfit, ...rest } = b;
+  return [id, rest];
+}));
+
 function repairRhythm(saved) {
   const r = defaultProfile().rhythm;
   for (const key of Object.keys(r)) if (RHYTHM_CHECKS[key](saved?.[key])) r[key] = saved[key];
@@ -111,8 +127,9 @@ export function loadProfile() {
   if (typeof saved.nickname === 'string') p.nickname = cleanNickname(saved.nickname);
   p.rhythm = repairRhythm(saved.rhythm);
   if (typeof saved.voiceCount === 'boolean') p.voiceCount = saved.voiceCount;
+  if (typeof saved.starSound === 'boolean') p.starSound = saved.starSound;
   if (typeof saved.activeBuddy === 'string') p.activeBuddy = saved.activeBuddy;
-  if (isObject(saved.buddies)) p.buddies = saved.buddies;
+  if (isObject(saved.buddies)) p.buddies = dropBadOutfits(saved.buddies);
   if (isMealsToday(saved.mealsToday)) p.mealsToday = saved.mealsToday;
   if (typeof saved.graduationOffered === 'boolean') p.graduationOffered = saved.graduationOffered;
   return p;

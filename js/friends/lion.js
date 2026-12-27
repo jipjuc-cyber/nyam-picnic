@@ -24,6 +24,7 @@ export const lion = {
     mane: ['#eba765', '#d98c49', '#bf7236'], maneDark: ['#d48a4b', '#bd7338', '#a5602c'],
   },
   stageOverrides: { baby: { accessory: 0.62 }, child: { accessory: 0.84 } },
+  dressNeckY: 17,   // 갈기에 목 장식이 가려지지 않게
   svg: {
     head: `${D.mirror(ear)}${ear}${D.shape(D.HEAD_PATH, 'gold')}`,
     eyes: [[80, 94], [120, 94]],

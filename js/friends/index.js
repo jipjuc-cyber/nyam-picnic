@@ -10,6 +10,7 @@ import { sheep } from './sheep.js';
 import { rooster } from './rooster.js';
 import { tiger } from './tiger.js';
 import { butterfly } from './butterfly.js';
+import { unicorn } from './unicorn.js';
 
 // 새 종은 ready: false로 추가하고, 사용자가 그림을 승인하면 true로 바꾼다
 export const FRIENDS = [
@@ -23,6 +24,7 @@ export const FRIENDS = [
   { id: 'rooster', ready: true, data: rooster },
   { id: 'tiger', ready: true, data: tiger },
   { id: 'butterfly', ready: true, data: butterfly },
+  { id: 'unicorn', ready: false, data: unicorn },   // 그림 승인 대기 (2026-12-27)
 ];
 
 // 선택 화면에 나올 종 id

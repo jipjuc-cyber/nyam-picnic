@@ -62,6 +62,7 @@ function render() {
   // 입력 중인 별명은 다른 설정을 바꿔도 지우지 않는다
   if (document.activeElement !== $('p-nickname')) $('p-nickname').value = p.nickname;
   $('p-voice').checked = p.voiceCount;
+  $('p-star').checked = p.starSound;
   renderBuddies(p);
   renderRhythm(p.rhythm);
   renderChoiceRow($('p-minutes'), deps.minuteChoices.map((m) => [m, P.minutes(m)]), S.loadMinutes(),
@@ -87,7 +88,7 @@ function renderBuddies(p) {
     (id) => { save({ activeBuddy: id }); A.playMelody(getFriend(id)?.sound); });
   // 이름 위에 지금 단계의 모습을 얹는다 (처음 고르는 종은 아기)
   [...$('p-buddies').children].forEach((b, i) => {
-    b.insertAdjacentHTML('afterbegin', renderFriend(getFriend(ids[i]), stageOf(p.buddies[ids[i]]?.meals ?? 0)));
+    b.insertAdjacentHTML('afterbegin', renderFriend(getFriend(ids[i]), stageOf(p.buddies[ids[i]]?.meals ?? 0), p.buddies[ids[i]]?.outfit));
   });
   $('p-buddy-fact').textContent = factLine(getFriend(p.activeBuddy));
   $('p-buddy-note').textContent = ids.length ? P.buddyKeep : P.buddyEmpty;
@@ -238,6 +239,7 @@ function bindSettings() {
   $('p-nickname').maxLength = S.NICKNAME_MAX;
   $('p-nickname').addEventListener('change', saveNickname);
   $('p-voice').addEventListener('change', (e) => save({ voiceCount: e.target.checked }));
+  $('p-star').addEventListener('change', (e) => { save({ starSound: e.target.checked }); if (e.target.checked) A.playStar(); });
   $('p-bpm').addEventListener('input', (e) => { $('p-bpm-text').textContent = P.bpmValue(e.target.value); });
   $('p-beats').addEventListener('input', (e) => { $('p-beats-text').textContent = P.beatsValue(e.target.value); });
   $('p-bpm').addEventListener('change', (e) => saveRhythm({ bpm: Number(e.target.value) }));

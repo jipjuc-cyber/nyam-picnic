@@ -6,11 +6,23 @@ export const MIN_MEAL_MS = 10 * 60 * 1000;   // 일시정지를 뺀 경과 10분
 export const DAILY_CAP = 3;                  // 타이머만 반복해 키우는 것 방지
 export const MAX_MEALS = 20;
 
+const CHILD_AT = 7, ADULT_AT = 15;
+const STEP_SIZE = 0.015;   // 식사 한 번에 커지는 비율 — 초기값, 사용 후 조정
+
 export function stageOf(meals) {
-  if (meals >= 15) return 'adult';
-  if (meals >= 7) return 'child';
+  if (meals >= ADULT_AT) return 'adult';
+  if (meals >= CHILD_AT) return 'child';
   return 'baby';
 }
+
+// 같은 단계 안에서 조금씩 커지는 그림 배율. 단계가 바뀌면 새 모습의 1배에서 다시 시작한다
+export function sizeOf(meals) {
+  const from = { baby: 0, child: CHILD_AT, adult: ADULT_AT }[stageOf(meals)];
+  return 1 + (Math.min(meals, MAX_MEALS) - from) * STEP_SIZE;
+}
+
+// 한 번이라도 단계가 오른 친구 — 소풍 마을에 살고 옷을 입을 수 있다
+export const isGrown = (meals) => stageOf(meals ?? 0) !== 'baby';
 
 // 성장 연출에서 보여줄 바로 앞 단계
 export const STAGE_BEFORE = { child: 'baby', adult: 'child' };
