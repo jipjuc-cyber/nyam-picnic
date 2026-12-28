@@ -1,8 +1,9 @@
-// 소풍 마을과 옷 입히기 화면 (DOM) — 단계가 한 번이라도 오른 친구가 모인다. 식사 중에는 열 수 없다
+// 소풍 마을과 옷 입히기 화면 (DOM) — 함께 소풍한 친구를 자란 모습별로 나눠 모은다. 식사 중에는 열 수 없다
 
 import { P } from './phrases.js';
 import * as S from './storage.js';
 import { isGrown, stageOf } from './growth.js';
+import { saveAndLeave } from './closet.js';
 import { getFriend } from './friends/index.js';
 import { renderFriend, renderItem } from './draw/stage.js';
 import { ITEMS, toggleItem } from './draw/outfits.js';
@@ -11,8 +12,9 @@ const $ = (id) => document.getElementById(id);
 let deps = null;       // app.js가 넘겨주는 것: { show, goHome }
 let current = null;    // 옷을 입히는 친구 id
 
-const villagers = (p) => Object.keys(p.buddies).filter((id) => getFriend(id) && isGrown(p.buddies[id]?.meals));
-export const hasVillage = (p) => villagers(p).length > 0;
+const GROUPS = ['adult', 'child', 'baby'];   // 다 자란 친구가 맨 위
+const inGroup = (p, stage) => Object.keys(p.buddies)
+  .filter((id) => getFriend(id) && p.buddies[id]?.meals > 0 && stageOf(p.buddies[id].meals) === stage);
 
 const portrait = (p, id) => renderFriend(getFriend(id), stageOf(p.buddies[id].meals), p.buddies[id].outfit);
 
@@ -25,11 +27,35 @@ function picButton(svg, text, onPick) {
   return b;
 }
 
+// 자란 친구는 눌러서 옷을 입히고, 아기는 모습만 본다
+function villager(p, id) {
+  const { nickname } = getFriend(id);
+  if (isGrown(p.buddies[id].meals)) return picButton(portrait(p, id), nickname, () => openDress(id));
+  const el = document.createElement('div');
+  el.className = 'baby';
+  el.innerHTML = portrait(p, id);
+  el.append(nickname);
+  return el;
+}
+
+function group(p, stage) {
+  const title = document.createElement('h3');
+  title.textContent = P.villageGroups[stage];
+  const field = document.createElement('div');
+  field.className = 'village';
+  const ids = inGroup(p, stage);
+  if (ids.length) field.append(...ids.map((id) => villager(p, id)));
+  else field.textContent = P.villageEmpty[stage];
+  return [title, field];
+}
+
 // 횟수나 순서 비교는 보이지 않는다 — 이름과 모습만
 function openVillage() {
   const p = S.loadProfile();
-  $('v-friends').replaceChildren(...villagers(p).map((id) =>
-    picButton(portrait(p, id), getFriend(id).nickname, () => openDress(id))));
+  $('v-friends').replaceChildren(...GROUPS.flatMap((stage) => group(p, stage)));
+  const lost = S.recordState() === 'unreadable' || S.hasWriteFailed();
+  const anyone = GROUPS.some((stage) => inGroup(p, stage).length);
+  $('v-note').textContent = lost ? P.notSaved : (anyone ? P.villageSaved : '');
   deps.show('village');
   scrollTo(0, 0);
 }
@@ -66,5 +92,5 @@ export function initVillage(d) {
   deps = d;
   $('to-village').addEventListener('click', openVillage);
   $('v-home').addEventListener('click', () => deps.goHome());
-  $('d-done').addEventListener('click', openVillage);
+  $('d-done').addEventListener('click', () => saveAndLeave('d-note', openVillage));
 }

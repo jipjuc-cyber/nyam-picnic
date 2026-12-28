@@ -19,7 +19,10 @@
       <h1 data-t="pickTime"></h1>
       <div id="minutes" class="choices"></div>
       <button id="start" class="big" data-t="start"></button>
-      <button id="to-village" class="plain" type="button" data-t="village" hidden></button>
+      <div class="choices">
+        <button id="to-village" class="plain" type="button" data-t="village"></button>
+        <button id="to-closet" class="plain" type="button" data-t="closet"></button>
+      </div>
       <p class="tip" data-t="parentTip"></p>
       <button id="gear" class="hold gear" type="button">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" aria-hidden="true">
@@ -32,7 +35,8 @@
 
     <section id="village" class="screen" hidden>
       <h2 data-t="village"></h2>
-      <div id="v-friends" class="village"></div>
+      <div id="v-friends" class="village-groups"></div>
+      <p id="v-note" class="tip"></p>
       <button id="v-home" class="big" type="button" data-t="home"></button>
     </section>
 
@@ -42,7 +46,22 @@
         <div id="d-friend" class="dress-friend"></div>
         <div id="d-items" class="dress-items"></div>
       </div>
-      <button id="d-done" class="big" type="button" data-t="dressDone"></button>
+      <button id="d-done" class="big" type="button" data-t="save"></button>
+      <p id="d-note" class="saved" role="status"></p>
+    </section>
+
+    <section id="closet" class="screen" hidden>
+      <h2 id="c-title"></h2>
+      <div id="c-pick" class="choices"></div>
+      <div class="dress">
+        <div id="c-kid" class="closet-kid"></div>
+        <div id="c-rows" class="closet-rows"></div>
+      </div>
+      <div class="choices">
+        <button id="c-reset" class="plain" type="button" data-t="closetReset"></button>
+        <button id="c-save" class="big" type="button"></button>
+      </div>
+      <p id="c-note" class="saved" role="status"></p>
     </section>
 
     <section id="parent" class="screen parent" hidden>

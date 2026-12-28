@@ -120,7 +120,22 @@ export const P = {
   // 소풍 마을·옷 입히기 (2026-12-27 승인, 물건 이름은 확인 대기)
   village: '소풍 마을',
   dressTitle: '옷 입혀보기',
-  dressDone: '이대로 좋아',
+  save: '저장하기',
+  saved: '저장했어요!',
+  notSaved: '지금은 저장이 안 돼요. 어른에게 보여주세요',
+  villageGroups: { adult: '다 자란 친구', child: '쑥쑥 자라는 친구', baby: '아기 친구' },
+  villageEmpty: { adult: '친구가 다 자라면 여기로 와요', child: '아기 친구가 자라면 여기로 와요', baby: '새 단짝과 소풍하면 여기로 와요' },
+  villageSaved: '친구들 모습은 이 기기에 저장돼 있어요',
+
+  // 내 모습 꾸미기 (2026-12-28 승인: 색만)
+  closet: '내 모습 꾸미기',
+  closetPick: '누구를 꾸며볼까?',
+  closetReset: '처음 모습으로',
+  lookSlots: { hair: '머리', dress: '원피스', shoes: '구두' },
+  lookColors: {
+    dream: '연보라와 하늘', rainbow: '무지개', brown: '갈색', black: '검정', blonde: '금발', pink: '분홍', mint: '민트',
+    sky: '하늘', purple: '보라', yellow: '노랑', white: '하양', blue: '연파랑',
+  },
   outfitItems: {
     ribbon: '리본', straw: '밀짚모자', crown: '왕관', beret: '베레모',
     scarf: '목도리', bowtie: '나비넥타이', bell: '방울', lei: '꽃목걸이',
@@ -135,7 +150,7 @@ export const P = {
   nicknameLabel: '별명',
   nicknameHint: '실명 대신 별명을 적어주세요 (10자까지)',
   kidLabel: '함께 걷는 아이',
-  kidNames: { lilac: '보라 원피스', sunny: '분홍 원피스' },
+  kidNames: { lilac: '긴 웨이브 머리', sunny: '뽀글뽀글 머리' },
   kidNone: '없음',
   buddyLabel: '단짝',
   buddyEmpty: '고를 수 있는 동물 친구를 준비하고 있어요',

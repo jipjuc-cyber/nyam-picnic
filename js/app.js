@@ -12,10 +12,11 @@ import * as W from './wakelock.js';
 import { devParam, devMeals, makeClock } from './dev.js';
 import * as G from './growth.js';
 import * as F from './finish.js';
-import { hasVillage, initVillage } from './village.js';
+import { initVillage } from './village.js';
+import { initCloset } from './closet.js';
 import { initParent, renderChoiceRow } from './parent.js';
 import { pictureOf, renderFriend } from './draw/stage.js';
-import { kidPicture, renderKid } from './draw/kids.js';
+import { kidPictures, renderKid } from './draw/kids.js';
 import { getFriend } from './friends/index.js';
 
 const HOLD_MS = 3000;
@@ -94,7 +95,7 @@ function enterRun() {
   const profile = S.loadProfile();
   buddyStage = stageOfBuddy(profile, session.buddyId);
   paintBuddy($('walker'), session.buddyId, mealsOf(profile, session.buddyId), outfitOf(profile, session.buddyId));
-  paintKid(profile.kid);
+  paintKid(profile);
   cfg = rhythmSettings();
   plan = makePlan(session.durationMs, R.rhythmLengthMs(cfg.bpm, cfg.beats) + GULP_MS);
   clearSpoon();
@@ -168,7 +169,7 @@ function showEnd() {
 function renderEnd(r) {
   $('buddy-line').textContent = r?.buddyId ? buddyLine(r) : '';
   const w = $('end-walker');
-  $('end-kid').innerHTML = renderKid(r?.profile?.kid, 'wave');
+  $('end-kid').innerHTML = kidArt(r?.profile, 'wave');
   const after = mealsOf(r?.profile, r?.buddyId);
   const before = after - (r?.counted ? 1 : 0);
   w.classList.remove('sparkle');
@@ -214,14 +215,13 @@ function paintBuddy(el, id, meals, outfit) {
 }
 
 // 소풍길의 아이. 손 흔드는 모습은 끝 화면에서 쓰니 미리 받아 둔다
-let aheadKid = null;
-function paintKid(id) {
-  const art = renderKid(id, 'walk');
+let aheadKid = [];
+const kidArt = (p, pose) => renderKid(p?.kid, pose, p?.looks[p.kid]);
+function paintKid(p) {
+  const art = kidArt(p, 'walk');
   $('kid').innerHTML = art;
   $('path').classList.toggle('with-kid', Boolean(art));
-  if (!art) return;
-  aheadKid = new Image();
-  aheadKid.src = kidPicture(id, 'wave');
+  aheadKid = kidPictures(p.kid, 'wave', p.looks[p.kid]).map((src) => Object.assign(new Image(), { src }));
 }
 
 // 식사가 끝나 단계가 오를 때 새 모습이 늦게 뜨지 않게 미리 받아 둔다
@@ -253,7 +253,6 @@ function goHome() {
   if (p.activeBuddy && G.needsCertificate(p, p.activeBuddy)) return showCert(p);
   renderChoices();
   $('pick-buddy').hidden = Boolean(p.activeBuddy);
-  $('to-village').hidden = !hasVillage(p);
   show('ready');
 }
 
@@ -262,7 +261,7 @@ function showCert(p) {
   const d = new Date(now());
   $('cert-to').hidden = !p.nickname;
   $('cert-to').textContent = P.certTo(p.nickname);
-  $('cert-buddy').innerHTML = renderKid(p.kid, 'stand') + renderFriend(getFriend(p.activeBuddy), 'adult', outfitOf(p, p.activeBuddy));
+  $('cert-buddy').innerHTML = kidArt(p, 'stand') + renderFriend(getFriend(p.activeBuddy), 'adult', outfitOf(p, p.activeBuddy));
   $('cert-from').textContent = P.certFrom(buddyName(p.activeBuddy));
   $('cert-fact').textContent = factLine(getFriend(p.activeBuddy));
   $('cert-date').textContent = P.certDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
@@ -446,6 +445,7 @@ function boot() {
   $('cert-home').addEventListener('click', goHome);
   setupParent();
   initVillage({ show, goHome });
+  initCloset({ show, goHome });
   bindHold($('slow'), slowDown);
   bindHold($('pause'), togglePause);
   bindHold($('finish'), showEnd);

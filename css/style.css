@@ -164,7 +164,8 @@ button {
 /* 함께 걷는 아이: 단짝 바로 뒤. 크기는 늘 같다 */
 .kid { --p: 0; position: absolute; bottom: 36px; left: calc(clamp(122px, calc(6% + var(--p) * 88%), calc(100% - 48px)) - 74px); transform: translateX(-50%); }
 .with-kid .walker.art { left: clamp(122px, calc(6% + var(--p) * 88%), calc(100% - 48px)); }
-.kid-art { display: block; height: 142px; pointer-events: none; }
+.kid-art { display: block; position: relative; height: 142px; aspect-ratio: 200 / 272; pointer-events: none; }
+.kid-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .walker svg { display: block; height: 100%; }
 svg image { pointer-events: none; }   /* 오래 눌러도 그림 저장 메뉴가 뜨지 않게 */
 
@@ -349,7 +350,7 @@ input[type="checkbox"] { width: 28px; height: 28px; flex: none; }
 .cert-buddy svg { display: block; height: 170px; }
 .cert-buddy .kid-art { height: 184px; margin-right: -24px; }
 .cert-buddy:empty { display: none; }
-#p-buddies .choice, #p-kids .choice { display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 24px; }
+#p-buddies .choice, #p-kids .choice, #c-pick .choice { display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 24px; }
 #p-buddies svg, #p-kids .kid-art { display: block; height: 110px; }
 #p-kids .choice { justify-content: center; }
 
@@ -364,8 +365,22 @@ input[type="checkbox"] { width: 28px; height: 28px; flex: none; }
   border-radius: 24px;
   background: linear-gradient(var(--c-sky) 30%, var(--c-grass) 30%);
 }
-.village button { padding: 8px 12px; border-radius: 24px; background: none; font-size: 18px; }
+.village-groups { width: 100%; display: grid; gap: 12px; font-size: 18px; }
+.village-groups h3 { margin: 0; font-size: 20px; }
+.village button, .village .baby { padding: 8px 12px; border-radius: 24px; background: none; font-size: 18px; }
 .village svg { display: block; height: 170px; }
+.village .baby svg { height: 130px; }
+
+/* 내 모습 꾸미기 */
+.closet-kid .kid-art { height: min(340px, 40vh); }
+.closet-rows { display: grid; gap: 10px; width: min(100%, 400px); }
+.closet-rows h3 { margin: 0; font-size: 18px; }
+.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.swatch { width: 52px; height: 52px; border: 4px solid var(--c-cream); box-shadow: 0 2px 0 var(--c-shadow); }
+.swatch.on { border-color: var(--c-dot-on); transform: scale(1.14); }
+.saved { margin: 0; min-height: 1.4em; font-size: 20px; }
+#c-pick:empty, #c-kid:empty { display: none; }
+#c-pick .kid-art { height: 200px; }
 
 .dress { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px; }
 .dress-friend svg { display: block; height: min(340px, 40vh); }

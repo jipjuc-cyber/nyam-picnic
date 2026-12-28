@@ -86,7 +86,7 @@ function renderNotices(locked) {
 
 function renderKids(p) {
   renderChoiceRow($('p-kids'), [...KIDS.map((id) => [id, P.kidNames[id]]), [null, P.kidNone]], p.kid, (kid) => save({ kid }));
-  KIDS.forEach((id, i) => $('p-kids').children[i].insertAdjacentHTML('afterbegin', renderKid(id, 'stand')));
+  KIDS.forEach((id, i) => $('p-kids').children[i].insertAdjacentHTML('afterbegin', renderKid(id, 'stand', p.looks[id])));
 }
 
 function renderBuddies(p) {
