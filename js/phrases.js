@@ -135,7 +135,7 @@ export const P = {
   nicknameLabel: '별명',
   nicknameHint: '실명 대신 별명을 적어주세요 (10자까지)',
   kidLabel: '함께 걷는 아이',
-  kidNames: { lilac: '보라 원피스', sunny: '노란 원피스' },
+  kidNames: { lilac: '보라 원피스', sunny: '분홍 원피스' },
   kidNone: '없음',
   buddyLabel: '단짝',
   buddyEmpty: '고를 수 있는 동물 친구를 준비하고 있어요',
